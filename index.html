@@ -5,98 +5,255 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>ZINFLOW | ร้านดอกไม้มหาสารคาม</title>
+<title>ZINFLOW | Flower Studio Mahasarakham</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 
-/* ===== GLOBAL ===== */
+/* ===============================
+   ZINFLOW LUXURY MINIMAL
+================================ */
+
+:root {
+    --wine: #630312;
+    --wine-dark: #3b080f;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text: #332a28;
+    --muted: #8b807a;
+    --line: #e9ded7;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #FFFFFF;
-    font-family: 'Segoe UI', sans-serif;
     margin: 0;
-    padding: 0;
-    padding-bottom: 85px;
-    color: #333;
+    padding: 0 0 75px;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Noto Sans Thai', sans-serif;
 }
 
-h1, h2, h3 {
-    color: #630312;
+a {
+    text-decoration: none;
 }
 
-h1, h2 {
+/* ===============================
+   HEADER
+================================ */
+
+.top-header {
+    background: var(--cream);
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    color: var(--wine);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
     font-weight: 700;
+    letter-spacing: 5px;
+    text-align: center;
 }
 
-h3 {
-    font-weight: 400;
+.brand-sub {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 3px;
 }
 
-/* ===== CONTAINER ===== */
+/* ===============================
+   HERO
+================================ */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 55px;
+    background: var(--cream);
+}
+
+.hero-small {
+    color: var(--wine);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero-line {
+    width: 55px;
+    height: 1px;
+    background: var(--wine);
+    margin: 20px auto;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.date-text {
+    color: var(--wine);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* ===============================
+   CATEGORY NAVIGATION
+================================ */
+
+.category-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 15px 35px;
+}
+
+.category-nav a {
+    border: 1px solid var(--line);
+    color: var(--wine);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.category-nav a:hover {
+    background: var(--wine);
+    color: white;
+}
+
+/* ===============================
+   MAIN CONTAINER
+================================ */
+
 .container {
-    max-width: 1200px;
+    max-width: 1180px;
 }
 
-/* ===== PRODUCT CARD ===== */
-.flower-card {
-    border-radius: 16px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.13);
-    overflow: hidden;
-    position: relative;
-    background: #fff;
-    height: 100%;
+/* ===============================
+   SECTION TITLE
+================================ */
+
+.section-heading {
+    text-align: center;
+    margin: 55px 0 28px;
 }
 
-/* ===== PRODUCT IMAGE ===== */
-.img-wrapper {
+.section-heading small {
+    display: block;
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    color: var(--wine);
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.section-heading .line {
+    width: 38px;
+    height: 1px;
+    background: var(--wine);
+    margin: 16px auto 0;
+}
+
+/* ===============================
+   PRODUCT GRID
+================================ */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+}
+
+.product-card {
+    min-width: 0;
+    background: transparent;
+    border: none;
+    text-align: center;
+}
+
+.product-image {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: #f8f8f8;
+    background: #eee8e1;
     cursor: pointer;
 }
 
-.img-wrapper img {
+.product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     display: block;
-    transition: transform .3s ease;
+    object-fit: cover;
+    transition: transform .5s ease;
 }
 
-.img-wrapper:active img {
-    transform: scale(1.03);
+.product-image:hover img {
+    transform: scale(1.04);
 }
 
-/* ===== PRICE ===== */
-.price-overlay {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: rgba(255,255,255,.96);
-    color: #630312;
-    padding: 8px 15px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 14px;
-    z-index: 10;
+.product-info {
+    padding: 13px 5px 0;
 }
 
-/* ===== DIVIDER ===== */
+.product-price {
+    color: var(--wine);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.product-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ===============================
+   DIVIDER
+================================ */
+
 .divider {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin: 45px 0 28px;
-    color: #630312;
-    font-weight: 600;
-    text-align: center;
+    gap: 18px;
+    margin: 60px 0 10px;
+    color: var(--wine);
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
 }
 
 .divider::before,
@@ -104,76 +261,136 @@ h3 {
     content: "";
     flex: 1;
     height: 1px;
-    background: #e5cbd0;
+    background: var(--line);
 }
 
-/* ===== INFO BOX ===== */
-.info-box {
+/* ===============================
+   INFORMATION BOX
+================================ */
+
+.info-section {
+    margin-top: 65px;
+    padding: 40px 25px;
     background: #fff;
-    border-radius: 18px;
-    padding: 24px;
-    margin-top: 25px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.09);
+    border: 1px solid var(--line);
 }
 
-.info-box h5 {
-    color: #9b1025;
-    font-weight: 700;
+.info-title {
+    color: var(--wine);
+    font-size: 19px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.info-box li {
+.info-title::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 1px;
+    background: var(--wine);
+    margin: 13px auto 0;
+}
+
+.info-list {
+    max-width: 650px;
+    margin: auto;
+    padding-left: 20px;
+}
+
+.info-list li {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2;
     margin-bottom: 10px;
-    line-height: 1.8;
 }
 
-/* ===== INSTAGRAM BUTTON ===== */
+/* ===============================
+   INSTAGRAM BUTTON
+================================ */
+
+.instagram-section {
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.instagram-section p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
 .btn-ig {
     display: inline-block;
-    background: #630312;
-    color: #fff;
-    border-radius: 30px;
-    padding: 14px 35px;
-    font-weight: 700;
-    margin-top: 30px;
-    text-decoration: none;
-    transition: .2s;
+    background: var(--wine);
+    color: white;
+    padding: 15px 38px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
 }
 
 .btn-ig:hover {
-    background: #8b172b;
-    color: #fff;
+    background: var(--wine-dark);
+    color: white;
 }
 
-/* ===== CONTACT BAR ===== */
+/* ===============================
+   FOOTER
+================================ */
+
+.footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid var(--line);
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--wine);
+    letter-spacing: 4px;
+}
+
+.footer-text {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ===============================
+   CONTACT BAR
+================================ */
+
 .contact-bar {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background: #3b080f;
-    color: #fff;
+    background: var(--wine-dark);
+    color: white;
     text-align: center;
-    font-size: 13px;
-    padding: 8px 5px;
+    padding: 9px 5px;
     z-index: 9999;
+    font-size: 11px;
     line-height: 1.7;
-    letter-spacing: .3px;
+    letter-spacing: .4px;
 }
 
-.contact-bar li {
-    list-style: none;
-}
+/* ===============================
+   IMAGE LIGHTBOX
+================================ */
 
-/* ===== FULLSCREEN IMAGE ===== */
 .img-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.94);
+    background: rgba(20, 12, 12, .96);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 10000;
-    padding: 15px;
+    padding: 20px;
 }
 
 .img-overlay.active {
@@ -182,125 +399,143 @@ h3 {
 
 .img-overlay img {
     max-width: 100%;
-    max-height: 90%;
+    max-height: 88vh;
     object-fit: contain;
-    border-radius: 12px;
 }
 
 .overlay-close {
     position: absolute;
     top: 15px;
-    right: 20px;
+    right: 22px;
     font-size: 35px;
-    color: #fff;
+    color: white;
     cursor: pointer;
-    z-index: 10001;
 }
 
-/* ===== TABLET ===== */
+/* ===============================
+   TABLET
+================================ */
+
 @media (max-width: 768px) {
 
-    .container {
-        padding-left: 15px;
-        padding-right: 15px;
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 14px;
     }
 
-    h1 {
-        font-size: 26px;
+    .hero {
+        padding: 50px 15px 40px;
     }
 
-    h2 {
-        font-size: 21px;
+    .section-heading {
+        margin-top: 45px;
     }
 
-    h3 {
-        font-size: 16px;
-        line-height: 1.7;
-    }
-
-    .divider {
-        margin: 35px 0 22px;
-    }
 }
 
-/* ===== MOBILE ===== */
+/* ===============================
+   MOBILE
+================================ */
+
 @media (max-width: 576px) {
 
     body {
-        padding-bottom: 75px;
+        padding-bottom: 72px;
     }
 
-    .container {
-        padding-top: 25px !important;
-        padding-left: 12px;
-        padding-right: 12px;
+    .top-header {
+        padding: 15px;
     }
 
-    h1 {
-        font-size: 23px;
-        line-height: 1.5;
+    .brand {
+        font-size: 25px;
+        letter-spacing: 4px;
     }
 
-    h2 {
-        font-size: 19px;
-        margin-bottom: 15px !important;
+    .hero {
+        padding: 42px 15px 35px;
     }
 
-    h3 {
-        font-size: 14px;
-        line-height: 1.7;
+    .hero h1 {
+        font-size: 38px;
     }
 
-    /* ระยะห่างระหว่างสินค้า */
-    .row {
-        --bs-gutter-x: 10px;
-        --bs-gutter-y: 12px;
+    .hero-description {
+        font-size: 12px;
     }
 
-    .flower-card {
-        border-radius: 11px;
+    .category-nav {
+        gap: 7px;
+        padding-bottom: 20px;
     }
 
-    /* ราคา */
-    .price-overlay {
-        bottom: 7px;
-        right: 7px;
+    .category-nav a {
         font-size: 11px;
-        padding: 6px 10px;
+        padding: 8px 13px;
     }
 
-    /* เส้นแบ่งหมวด */
-    .divider {
-        font-size: 14px;
-        margin: 30px 0 20px;
+    .section-heading {
+        margin: 38px 0 22px;
     }
 
-    /* รายละเอียดร้าน */
-    .info-box {
-        border-radius: 13px;
-        padding: 16px;
-        margin-top: 18px;
+    .section-heading h2 {
+        font-size: 19px;
     }
 
-    .info-box h5 {
-        font-size: 16px;
+    .product-grid {
+        gap: 22px 11px;
     }
 
-    .info-box li {
+    .product-image {
+        aspect-ratio: 4 / 5;
+    }
+
+    .product-info {
+        padding-top: 10px;
+    }
+
+    .product-price {
         font-size: 13px;
     }
 
-    /* ปุ่ม Instagram */
-    .btn-ig {
-        width: 100%;
-        padding: 13px;
-        font-size: 14px;
+    .product-note {
+        font-size: 10px;
     }
 
-    /* แถบติดต่อ */
+    .divider {
+        margin: 40px 0 5px;
+        font-size: 10px;
+    }
+
+    .info-section {
+        margin-top: 45px;
+        padding: 25px 16px;
+    }
+
+    .info-title {
+        font-size: 17px;
+    }
+
+    .info-list li {
+        font-size: 12px;
+    }
+
+    .instagram-section {
+        padding: 40px 10px;
+    }
+
+    .btn-ig {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .footer {
+        padding: 25px 10px;
+    }
+
     .contact-bar {
-        font-size: 11px;
-        padding: 6px 3px;
+        font-size: 10px;
+        padding: 7px 3px;
     }
 
 }
@@ -310,574 +545,704 @@ h3 {
 
 <body>
 
-<div class="container py-5">
+<!-- ================= HEADER ================= -->
 
-    <!-- ===== HEADER ===== -->
+<header class="top-header">
 
-    <h1 class="text-center mb-3">
-        ZINFLOW | ร้านดอกไม้มหาสารคาม
-    </h1>
+    <div class="brand">ZINFLOW</div>
 
-    <h3 class="text-center mb-5">
+    <div class="brand-sub">
+        FLOWER STUDIO
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-small">
+        FLOWERS WITH LOVE
+    </div>
+
+    <h1>ZINFLOW</h1>
+
+    <div class="hero-line"></div>
+
+    <div class="hero-description">
+
+        ร้านดอกไม้มหาสารคาม
+
+        <br>
+
         ร้านอยู่ที่หมู่บ้านสิริธาดา (ขามเรียง)
-    </h3>
 
-    <h3 class="text-center mb-5">
+        <br>
+
         สีดอกกลิสเตอร์พร้อมส่ง
+
         <br>
+
         แดง ขาว ชมพู
-        <br>
+
+    </div>
+
+    <div class="date-text">
+
         อัพเดทข้อมูลวันที่
         <span id="currentDate"></span>
-    </h3>
+
+    </div>
+
+</section>
 
 
-    <!-- ===== แนะนำ ===== -->
+<!-- ================= CATEGORY MENU ================= -->
 
-    <h2 class="mb-4">แนะนำ</h2>
+<nav class="category-nav">
 
-    <div class="row g-3">
+    <a href="#recommend">แนะนำ</a>
 
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/p00.png" alt="">
-                </div>
+    <a href="#sunflower">ทานตะวัน</a>
+
+    <a href="#tulip">ทิวลิป</a>
+
+    <a href="#rose">กุหลาบ</a>
+
+    <a href="#wrapping">แบบห่อ</a>
+
+    <a href="#delivery">ค่าจัดส่ง</a>
+
+</nav>
+
+
+<main class="container">
+
+
+<!-- ================= RECOMMEND ================= -->
+
+<section id="recommend">
+
+    <div class="section-heading">
+
+        <small>OUR COLLECTION</small>
+
+        <h2>แนะนำ</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <div class="product-image" onclick="openImage(this)">
+                <img src="images/p00.png" alt="">
             </div>
         </div>
 
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/p01.png" alt="">
-                </div>
+        <div class="product-card">
+            <div class="product-image" onclick="openImage(this)">
+                <img src="images/p01.png" alt="">
             </div>
         </div>
 
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/p02.png" alt="">
-                </div>
+        <div class="product-card">
+            <div class="product-image" onclick="openImage(this)">
+                <img src="images/p02.png" alt="">
             </div>
         </div>
 
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/p03.png" alt="ช่อดอกทานตะวัน">
-                </div>
+        <div class="product-card">
+            <div class="product-image" onclick="openImage(this)">
+                <img src="images/p03.png" alt="ช่อดอกทานตะวัน 249 บาท">
             </div>
         </div>
 
     </div>
 
+</section>
 
-    <!-- ===== SUNFLOWER ===== -->
 
-    <div class="divider">
-        <span>@ZINFLOW</span>
+<!-- ================= SUNFLOWER ================= -->
+
+<div class="divider" id="sunflower">
+    <span>@ZINFLOW</span>
+</div>
+
+<div class="section-heading">
+
+    <small>SUNFLOWER COLLECTION</small>
+
+    <h2>ช่อดอกทานตะวัน</h2>
+
+    <div class="line"></div>
+
+</div>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun9.png" alt="ช่อดอกทานตะวัน">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อสั่งทำ ฿1,150</div>
+        </div>
     </div>
 
-    <h2 class="mb-4">ช่อดอกทานตะวัน</h2>
-
-    <div class="row g-3">
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อสั่งทำ ฿1,150</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun9.png" alt="ช่อดอกทานตะวัน">
-                </div>
-            </div>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun8.png" alt="ช่อดอกทานตะวัน">
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿650</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun8.png" alt="ช่อดอกทานตะวัน">
-                </div>
-            </div>
+        <div class="product-info">
+            <div class="product-price">฿650</div>
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ขายดี ฿349</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun1.png" alt="ช่อดอกทานตะวัน 349 บาท">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿189</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun189.png" alt="ช่อดอกทานตะวัน 189 บาท">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿169</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun169.png" alt="ช่อดอกทานตะวัน 249 บาท">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿199</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun3.png" alt="ช่อดอกทานตะวัน 249 บาท">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿259</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun259.png" alt="ช่อดอกทานตะวัน 259 บาท">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿499</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun5.png" alt="ช่อดอกทานตะวัน 499 บาท">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ใหม่ ฿59</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun69.png" alt="zinflow">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ใหม่ ฿59</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun59.png" alt="zinflow">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿79</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/sun79.png" alt="zinflow">
-                </div>
-            </div>
-        </div>
-
     </div>
 
-
-    <!-- ===== TULIP ===== -->
-
-    <div class="divider">
-        <span>@ZINFLOW</span>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun1.png" alt="ช่อดอกทานตะวัน 349 บาท">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ขายดี ฿349</div>
+        </div>
     </div>
 
-    <h2 class="mb-4">ช่อดอกทิวลิป</h2>
-
-    <div class="row g-3">
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿650</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/t5.png" alt="zinflow">
-                </div>
-            </div>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun189.png" alt="ช่อดอกทานตะวัน 189 บาท">
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿59</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/t59.png" alt="zinflow">
-                </div>
-            </div>
+        <div class="product-info">
+            <div class="product-price">฿189</div>
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿159</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/t159.png" alt="zinflow">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿179</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/t3.png" alt="zinflow">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿299</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/t4.png" alt="zinflow">
-                </div>
-            </div>
-        </div>
-
     </div>
 
-
-    <!-- ===== ROSE ===== -->
-
-    <div class="divider">
-        <span>@ZINFLOW</span>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun169.png" alt="ช่อดอกทานตะวัน 249 บาท">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿169</div>
+        </div>
     </div>
 
-    <h2 class="mb-4">ช่อดอกกุหลาบกลิสเตอร์</h2>
-
-    <div class="row g-3">
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ1ดอก ฿79</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r79.png" alt="">
-                </div>
-            </div>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun3.png" alt="ช่อดอกทานตะวัน 249 บาท">
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ3ดอก ฿189</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r2.png" alt="">
-                </div>
-            </div>
+        <div class="product-info">
+            <div class="product-price">฿199</div>
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ5ดอก ฿259</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r259.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ7ดอก ฿299</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r299.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ10ดอก ฿399</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r399.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ15ดอก ฿499</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r499.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อ20ดอก ฿699</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r6.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ตัวอย่าง ช่อ25ดอก ฿899</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r7.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ตัวอย่าง ช่อ30ดอก ฿999</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r8.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อหัวใจ(S) ฿750</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r9.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อหัวใจ(S) ฿750</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r7501.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ช่อหัวใจ(M) ฿990</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/r990.png" alt="">
-                </div>
-            </div>
-        </div>
-
     </div>
 
-
-    <!-- ===== WRAPPING STYLE ===== -->
-
-    <div class="divider">
-        <span>แบบการจัดช่อ</span>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun259.png" alt="ช่อดอกทานตะวัน 259 บาท">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿259</div>
+        </div>
     </div>
 
-    <div class="row g-3">
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ห่อสไตล์ร้าน</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f1.png" alt="">
-                </div>
-            </div>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun5.png" alt="ช่อดอกทานตะวัน 499 บาท">
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ห่อรามี่</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f2.png" alt="">
-                </div>
-            </div>
+        <div class="product-info">
+            <div class="product-price">฿499</div>
         </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ห่อล้อมมุก</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f3.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">ห่อฟูจีน</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f4.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f5.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f6.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f7.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f8.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f9.png" alt="">
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/f10.png" alt="">
-                </div>
-            </div>
-        </div>
-
     </div>
 
-
-    <!-- ===== LEE LAWADEE ===== -->
-
-    <div class="divider">
-        <span>ช่อดอกลีลาวดี</span>
-    </div>
-
-    <div class="row g-3">
-
-        <div class="col-6 col-md-4">
-            <div class="flower-card">
-                <div class="price-overlay">฿299</div>
-                <div class="img-wrapper" onclick="openImage(this)">
-                    <img src="images/l1.png" alt="">
-                </div>
-            </div>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun69.png" alt="zinflow">
         </div>
-
+        <div class="product-info">
+            <div class="product-price">ใหม่ ฿59</div>
+        </div>
     </div>
 
-
-    <!-- ===== DETAILS ===== -->
-
-    <div class="info-box">
-
-        <h5>รายละเอียด</h5>
-
-        <ul>
-            <li>
-                ราคานี้ <strong>รวมห่อแล้ว</strong>
-            </li>
-
-            <li>
-                แถมฟรี ผีเสื้อ - ไข่มุก - กากเพชร | รามี่ - ล้อมมุก -กระดาษสา - ห่อฟูจีน (เลือก1)
-            </li>
-
-            <li>
-                มงกุฏแถมช่อ7ดอกขึ้นไป ผีเสื้อ - ไข่มุก เพิ่มได้ฟรีทุกช่อ
-            </li>
-        </ul>
-
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun59.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ใหม่ ฿59</div>
+        </div>
     </div>
 
-
-    <!-- ===== DELIVERY ===== -->
-
-    <div class="info-box">
-
-        <h5>ค่าจัดส่ง</h5>
-
-        <ul>
-            <li>มมส มอ.ใหม่ <strong>ส่งฟรี</strong></li>
-            <li>มอเก่า 30 บาท</li>
-            <li>ในเมือง 40 บาท</li>
-            <li>ต่างจังหวัดค่าส่ง60บาท พื้นที่ห่างไกล+50</li>
-        </ul>
-
-    </div>
-
-
-    <!-- ===== INSTAGRAM ===== -->
-
-    <div class="text-center">
-
-        <a href="https://www.instagram.com/zinf.low/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-ig">
-
-            สั่งซื้อผ่าน Instagram
-
-        </a>
-
-    </div>
-
-
-    <div class="divider">
-        <span>@zinflow</span>
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/sun79.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿79</div>
+        </div>
     </div>
 
 </div>
 
 
-<!-- ===== CONTACT BAR ===== -->
+<!-- ================= TULIP ================= -->
+
+<div class="divider" id="tulip">
+    <span>@ZINFLOW</span>
+</div>
+
+<div class="section-heading">
+
+    <small>TULIP COLLECTION</small>
+
+    <h2>ช่อดอกทิวลิป</h2>
+
+    <div class="line"></div>
+
+</div>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/t5.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿650</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/t59.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿59</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/t159.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿159</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/t3.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿179</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/t4.png" alt="zinflow">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿299</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= ROSE ================= -->
+
+<div class="divider" id="rose">
+    <span>@ZINFLOW</span>
+</div>
+
+<div class="section-heading">
+
+    <small>ROSE COLLECTION</small>
+
+    <h2>ช่อดอกกุหลาบกลิสเตอร์</h2>
+
+    <div class="line"></div>
+
+</div>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r79.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ1ดอก ฿79</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r2.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ3ดอก ฿189</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r259.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ5ดอก ฿259</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r299.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ7ดอก ฿299</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r399.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ10ดอก ฿399</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r499.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ15ดอก ฿499</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r6.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อ20ดอก ฿699</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r7.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ตัวอย่าง ช่อ25ดอก ฿899</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r8.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ตัวอย่าง ช่อ30ดอก ฿999</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r9.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อหัวใจ(S) ฿750</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r7501.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อหัวใจ(S) ฿750</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/r990.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ช่อหัวใจ(M) ฿990</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= WRAPPING ================= -->
+
+<div class="divider" id="wrapping">
+    <span>WRAPPING STYLE</span>
+</div>
+
+<div class="section-heading">
+
+    <small>YOUR SPECIAL STYLE</small>
+
+    <h2>แบบการจัดช่อ</h2>
+
+    <div class="line"></div>
+
+</div>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f1.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ห่อสไตล์ร้าน</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f2.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ห่อรามี่</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f3.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ห่อล้อมมุก</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f4.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">ห่อฟูจีน</div>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f5.png" alt="">
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f6.png" alt="">
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f7.png" alt="">
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f8.png" alt="">
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f9.png" alt="">
+        </div>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/f10.png" alt="">
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= LEE LAWADEE ================= -->
+
+<div class="divider">
+    <span>FLOWER COLLECTION</span>
+</div>
+
+<div class="section-heading">
+
+    <small>SPECIAL COLLECTION</small>
+
+    <h2>ช่อดอกลีลาวดี</h2>
+
+    <div class="line"></div>
+
+</div>
+
+<div class="product-grid">
+
+    <div class="product-card">
+        <div class="product-image" onclick="openImage(this)">
+            <img src="images/l1.png" alt="">
+        </div>
+        <div class="product-info">
+            <div class="product-price">฿299</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= DETAILS ================= -->
+
+<section class="info-section">
+
+    <h3 class="info-title">รายละเอียด</h3>
+
+    <ul class="info-list">
+
+        <li>
+            ราคานี้ <strong>รวมห่อแล้ว</strong>
+        </li>
+
+        <li>
+            แถมฟรี ผีเสื้อ - ไข่มุก - กากเพชร | รามี่ - ล้อมมุก -กระดาษสา - ห่อฟูจีน (เลือก1)
+        </li>
+
+        <li>
+            มงกุฏแถมช่อ7ดอกขึ้นไป ผีเสื้อ - ไข่มุก เพิ่มได้ฟรีทุกช่อ
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- ================= DELIVERY ================= -->
+
+<section class="info-section" id="delivery">
+
+    <h3 class="info-title">ค่าจัดส่ง</h3>
+
+    <ul class="info-list">
+
+        <li>
+            มมส มอ.ใหม่ <strong>ส่งฟรี</strong>
+        </li>
+
+        <li>
+            มอเก่า 30 บาท
+        </li>
+
+        <li>
+            ในเมือง 40 บาท
+        </li>
+
+        <li>
+            ต่างจังหวัดค่าส่ง60บาท พื้นที่ห่างไกล+50
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- ================= INSTAGRAM ================= -->
+
+<section class="instagram-section">
+
+    <p>LET'S MAKE SOMEONE SMILE</p>
+
+    <a href="https://www.instagram.com/zinf.low/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-ig">
+
+        สั่งซื้อผ่าน Instagram
+
+    </a>
+
+</section>
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        ZINFLOW
+    </div>
+
+    <div class="footer-text">
+        FLOWER STUDIO | MAHASARAKHAM
+    </div>
+
+    <div class="footer-text">
+        Made with love.
+    </div>
+
+</footer>
+
+
+<!-- ================= CONTACT BAR ================= -->
 
 <div class="contact-bar">
 
-    <div>โทรด่วน 062-874-1448 | 096-996-5618</div>
+    <div>
+        โทรด่วน 062-874-1448 | 096-996-5618
+    </div>
 
-    <div>Ig: zinf.low</div>
+    <div>
+        Ig: zinf.low
+    </div>
 
 </div>
 
 
-<!-- ===== IMAGE OVERLAY ===== -->
+<!-- ================= IMAGE LIGHTBOX ================= -->
 
-<div class="img-overlay" id="imgOverlay" onclick="closeImage()">
+<div class="img-overlay"
+     id="imgOverlay"
+     onclick="closeImage()">
 
-    <span class="overlay-close" onclick="closeImage()">
+    <span class="overlay-close"
+          onclick="closeImage()">
         &times;
     </span>
 
-    <img id="overlayImg" src="" alt="รูปดอกไม้"
+    <img id="overlayImg"
+         src=""
+         alt="รูปดอกไม้"
          onclick="event.stopPropagation()">
 
 </div>
 
 
-<!-- ===== BACKGROUND MUSIC ===== -->
+<!-- ================= MUSIC ================= -->
 
 <audio id="bgMusic" loop>
     <source src="music/1.mp3" type="audio/mpeg">
 </audio>
 
 
-<!-- ===== JAVASCRIPT ===== -->
+<!-- ================= JAVASCRIPT ================= -->
 
 <script>
 
-// วันที่ปัจจุบันแบบไทย
+// วันที่ภาษาไทย
 
 function formatThaiDate() {
 
@@ -912,7 +1277,7 @@ document.getElementById("currentDate").innerText =
     formatThaiDate();
 
 
-// เปิดรูปภาพขนาดใหญ่
+// เปิดรูปภาพ
 
 function openImage(el) {
 
@@ -939,7 +1304,7 @@ function closeImage() {
 }
 
 
-// กด ESC เพื่อปิดรูปภาพ
+// กด ESC เพื่อปิดรูป
 
 document.addEventListener("keydown", function(event) {
 
@@ -950,7 +1315,7 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// เปิดเพลงเมื่อผู้ใช้คลิกครั้งแรก
+// เพลงพื้นหลัง
 
 let musicPlayed = false;
 
@@ -968,8 +1333,7 @@ document.addEventListener("click", function() {
 
         }).catch(function() {
 
-            // หากเบราว์เซอร์ไม่อนุญาตให้เล่นเพลง
-            // ผู้ใช้สามารถคลิกอีกครั้งเพื่อทดลองเล่นได้
+            // ทดลองเล่นใหม่เมื่อผู้ใช้คลิกอีกครั้ง
 
         });
 
